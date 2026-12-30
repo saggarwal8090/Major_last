@@ -1,0 +1,66 @@
+# Benchmark comparison & ablation suite matching Report Table 4.2 + Reference Repo inspirations
+suite_name: "table_4_2_baselines_and_ablations"
+primary_config: "configs/primary_clip_fusion.yaml"
+
+models:
+  - id: "clip_cosine"
+    name: "CLIP Cosine Similarity Baseline"
+    category: "similarity_baseline"
+    inputs: ["clip_text", "clip_image"]
+    rule: "y_hat = 1 if s(t, v) < tau_val else 0"
+    legitimate_pair_judgement: true
+
+  - id: "text_only"
+    name: "Text-Only Classifier (Shortcut Control)"
+    category: "unimodal_control"
+    inputs: ["clip_text"]
+    hidden_dims: [128]
+    legitimate_pair_judgement: false
+
+  - id: "image_only"
+    name: "Image-Only Classifier (Shortcut Control)"
+    category: "unimodal_control"
+    inputs: ["clip_image"]
+    hidden_dims: [128]
+    legitimate_pair_judgement: false
+
+  - id: "clip_fusion_mlp"
+    name: "CLIP Fusion MLP [zt; zv; zt*zv; s(t,v)] (1537-d)"
+    category: "multimodal_fusion"
+    inputs: ["clip_text", "clip_image", "hadamard", "cosine_sim"]
+    feature_dim: 1537
+    hidden_dims: [64, 32]
+    legitimate_pair_judgement: true
+
+  - id: "clip_fusion_no_sim"
+    name: "Fusion Without Explicit Similarity [zt; zv; zt*zv] (1536-d)"
+    category: "ablation"
+    inputs: ["clip_text", "clip_image", "hadamard"]
+    feature_dim: 1536
+    hidden_dims: [64, 32]
+    legitimate_pair_judgement: true
+
+  - id: "clip_fusion_concat_only"
+    name: "Concatenation Only [zt; zv] (1024-d)"
+    category: "ablation"
+    inputs: ["clip_text", "clip_image"]
+    feature_dim: 1024
+    hidden_dims: [64, 32]
+    legitimate_pair_judgement: true
+
+  - id: "bert_clip_alignment"
+    name: "Trained Alignment (MPNet/BERT Text + CLIP Image)"
+    category: "trained_alignment"
+    inputs: ["bert_text", "clip_image"]
+    projection_dim: 256
+    alignment_loss_weight: 0.25
+    hidden_dims: [256, 128]
+    legitimate_pair_judgement: true
+
+  - id: "low_rank_bilinear_fusion"
+    name: "Low-Rank Multimodal Bilinear Fusion (Reference-Inspired)"
+    category: "ablation"
+    inputs: ["clip_text", "clip_image"]
+    rank: 16
+    projection_dim: 128
+    legitimate_pair_judgement: true

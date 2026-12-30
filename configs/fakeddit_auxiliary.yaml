@@ -1,0 +1,25 @@
+# Separate Auxiliary Misinformation Task Configuration (Fakeddit)
+# Report Safeguard (Table 4.1 & Sec 2.1):
+#   Fakeddit labels are NOT equivalent to pair-consistency labels and MUST NOT
+#   be pooled with NewsCLIPpings pair-consistency training or evaluation data.
+
+experiment_name: "fakeddit_auxiliary_separate"
+task: "auxiliary_misinformation_classification"
+do_not_pool_with_pair_consistency: true
+
+# Mirrors reference repository (faiazrahman/Multimodal-Fake-News-Detection) options
+modality: "text-image"  # text | image | text-image | text-image-dialogue
+num_classes: 2          # 2 | 3 | 6
+text_embedder: "sentence-transformers/all-mpnet-base-v2"
+vision_backbone: "resnet50_or_clip"
+dialogue_summarization_model: "sshleifer/distilbart-cnn-12-6"
+
+training:
+  batch_size: 32
+  learning_rate: 1.0e-4
+  num_epochs: 10
+  dropout_p: 0.1
+  projection_dim: 300
+  fusion_output_size: 512
+  hidden_size: 512
+  seed: 42

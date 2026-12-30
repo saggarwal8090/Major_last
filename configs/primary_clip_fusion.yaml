@@ -1,0 +1,58 @@
+experiment_name: "clip_pair_consistency_primary"
+task: "pair_consistency"
+label_convention:
+  positive_class: 1
+  0: "Matched / Pristine (Pair appears matched)"
+  1: "Mismatched / Falsified (Pair appears mismatched)"
+
+backbone:
+  clip_model_name: "openai/clip-vit-base-patch32"
+  bert_model_name: "sentence-transformers/all-mpnet-base-v2"
+  input_resolution: 224
+  max_text_length: 77
+  freeze_encoders: true
+
+dataset:
+  primary_source: "visualnews_newsclippings_protocol"
+  manifest_path: "data/processed/pair_manifest.csv"
+  cache_dir: "data/cache"
+  target_pairs: 4000
+  min_image_size: 32
+  drop_duplicates: true
+
+split_protocols:
+  protocol_a:
+    name: "Protocol A (Standard Split + Leakage Audit)"
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+    seed: 42
+  protocol_b:
+    name: "Protocol B (Group-Disjoint Split)"
+    grouping_basis: "connected_components(caption_id, image_id, normalized_caption_hash, image_hash, source_article_id)"
+    claim_level: "group-disjoint"
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+    seed: 42
+
+training:
+  seeds: [42, 123, 456]
+  batch_size: 64
+  epochs: 30
+  early_stopping_patience: 8
+  learning_rate: 4.0e-4
+  weight_decay: 1.0e-1
+  dropout: 0.45
+  hidden_dims: [64, 32]
+  grad_clip_norm: 1.0
+  primary_selection_metric: "val_macro_f1"
+  use_class_weights_only_if_imbalanced: true
+
+calibration:
+  ece_num_bins: 10
+  temperature_scaling: true
+  fit_on: "val"
+  uncertainty_band:
+    enabled: true
+    min_confidence_margin: 0.10

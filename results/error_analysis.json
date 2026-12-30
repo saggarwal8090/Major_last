@@ -1,0 +1,494 @@
+{
+  "evaluated_split": "protocol_b_test (group-disjoint)",
+  "total_test_samples": 598,
+  "threshold": 0.365,
+  "total_errors": 115,
+  "false_positive_count": 26,
+  "false_negative_count": 89,
+  "error_tag_frequencies": {
+    "misleadingly_high_clip_similarity": 80,
+    "high_confidence_error": 35,
+    "numeric_or_date_claim_invisible_in_pixels": 32,
+    "contextual_ambiguity": 23,
+    "short_or_generic_caption": 7,
+    "abstract_caption_or_visually_generic_pair": 3
+  },
+  "top_false_negatives_tc06": [
+    {
+      "pair_id": "pair_002852",
+      "caption": "Pat Summitt yells instructions with assistant coach Mickey DeMoss right in the first half of Tennessee s regional final loss to eventual national champion Baylor This would be Summitt s last game with the Volunteers.",
+      "image_path": "data\\real_images\\vn_000709.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1388,
+      "clip_cosine_similarity": 0.3493,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_002506",
+      "caption": "Russian forward Alexander Ovechkin shoots against Norway s goalie Lars Haugen during the men s ice hockey playoffs qualification match Russia defeated Norway 40.",
+      "image_path": "data\\real_images\\vn_001963.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1556,
+      "clip_cosine_similarity": 0.3229,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000776",
+      "caption": "Attorney General Eric Holder right listens as Education Secretary Arne Duncan speaks with reporters Dec 8 at the Northern Virginia Juvenile Detention Center in Alexandria where Holder and Duncan announced guidelines on education for youth in detention facilities.",
+      "image_path": "data\\real_images\\vn_000116.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1567,
+      "clip_cosine_similarity": 0.3217,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000604",
+      "caption": "Secretary of State John F Kerry talks with Iranian Foreign Minister Mohammad Javad Zarif.",
+      "image_path": "data\\real_images\\vn_001703.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1672,
+      "clip_cosine_similarity": 0.3095,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000612",
+      "caption": "German tourist Quint Siess carries hitchBot to his car for hitchBot s first US ride as Siess s traveling companions Vicky Siess center and Sarah Strempel stand by in Marblehead.",
+      "image_path": "data\\real_images\\vn_001926.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1673,
+      "clip_cosine_similarity": 0.326,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000608",
+      "caption": "John Kerry speaks with Benjamin Netanyahu in Berlin yesterday.",
+      "image_path": "data\\real_images\\vn_001703.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1674,
+      "clip_cosine_similarity": 0.3082,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000868",
+      "caption": "A woman who had been standing in line outside a validation center in Caracas to certify her referendum signature cries after learning that the center closed.",
+      "image_path": "data\\real_images\\vn_000473.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1701,
+      "clip_cosine_similarity": 0.3113,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000844",
+      "caption": "Antigovernment protesters sing the national anthem as they take part in a meeting in front of the Ukrainian road police office in central Kiev.",
+      "image_path": "data\\real_images\\vn_001034.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1723,
+      "clip_cosine_similarity": 0.3226,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000840",
+      "caption": "Antigovernment demonstrators struggle with members of the Venezuelan National Bolivarian Guard during a protest in eastern Caracas Three weeks of demonstrations have left 14 people dead posing the greatest challenge yet to Venezuelan President Nicolas Maduro s 11monthold government.",
+      "image_path": "data\\real_images\\vn_001671.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1727,
+      "clip_cosine_similarity": 0.3301,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000794",
+      "caption": "For her first round of balls in 1993 Hillary Rodham Clinton chose a rich shade of purple with elegant beadwork by designer Sarah Phillips Her color choice was praised although the look was criticized as dowdy.",
+      "image_path": "data\\real_images\\vn_000463.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1755,
+      "clip_cosine_similarity": 0.2995,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000864",
+      "caption": "A proUkrainian activist releases a dove at the rally in Simferopol.",
+      "image_path": "data\\real_images\\vn_001296.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.176,
+      "clip_cosine_similarity": 0.3058,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_003986",
+      "caption": "President Obama Chinese President Xi Jinping first lady Michelle Obama and Peng Liyuan descend the grand staircase in the White House.",
+      "image_path": "data\\real_images\\vn_000299.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1776,
+      "clip_cosine_similarity": 0.3052,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_003966",
+      "caption": "President Obama presents portions of his job bill in Hampton Va The bill was defeated in the Senate earlier this month.",
+      "image_path": "data\\real_images\\vn_001317.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1781,
+      "clip_cosine_similarity": 0.2984,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000412",
+      "caption": "A villager walks to her house In the background is a coalfueled plant.",
+      "image_path": "data\\real_images\\vn_001583.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1786,
+      "clip_cosine_similarity": 0.2986,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000808",
+      "caption": "The 12 Russians were charged with mass disorder and violence against the police after participating in a protest against then President Putin on May 6 2012 Ten of those who have been tried have had their detention extended by six months The other two defendants are under house arrest and not allowed to leave Moscow.",
+      "image_path": "data\\real_images\\vn_001034.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "clip_text_image_hard_mismatch",
+      "true_label": 1,
+      "pred_label": 0,
+      "calibrated_mismatch_prob": 0.1794,
+      "clip_cosine_similarity": 0.3122,
+      "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "misleadingly_high_clip_similarity",
+        "high_confidence_error"
+      ]
+    }
+  ],
+  "top_false_positives_tc07": [
+    {
+      "pair_id": "pair_000415",
+      "caption": "Looking for America The former superintendent of Ellis Island.",
+      "image_path": "data\\real_images\\vn_001385.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.9335,
+      "clip_cosine_similarity": 0.1179,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "abstract_caption_or_visually_generic_pair",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000817",
+      "caption": "Alexandra Cheppa of Alexandria carries a tray of cupcakes while Mark Lawson of Silver Spring works behind her.",
+      "image_path": "data\\real_images\\vn_000260.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.9306,
+      "clip_cosine_similarity": 0.1337,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "abstract_caption_or_visually_generic_pair",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000367",
+      "caption": "A pack of tigers eye a live chicken that a tourist purchased for 60 RMB.",
+      "image_path": "data\\real_images\\vn_000918.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.9105,
+      "clip_cosine_similarity": 0.171,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels",
+        "abstract_caption_or_visually_generic_pair",
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_000409",
+      "caption": "A trash can overflows with used pillows in the wake of a fierce pillow fight in Washington.",
+      "image_path": "data\\real_images\\vn_001299.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.8454,
+      "clip_cosine_similarity": 0.2622,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "high_confidence_error"
+      ]
+    },
+    {
+      "pair_id": "pair_003953",
+      "caption": "NBC Nightly news anchor Brian Williams second from right hurries into the funeral.",
+      "image_path": "data\\real_images\\vn_001141.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.7966,
+      "clip_cosine_similarity": 0.3062,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000903",
+      "caption": "People cross the street with their hands on their heads as a French soldier secures the area.",
+      "image_path": "data\\real_images\\vn_001466.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.7782,
+      "clip_cosine_similarity": 0.206,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000891",
+      "caption": "In Buenos Aires postal workers load ballot boxes onto a truck for delivery ahead of the Argentine general elections.",
+      "image_path": "data\\real_images\\vn_001291.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.7687,
+      "clip_cosine_similarity": 0.2869,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000879",
+      "caption": "Obama photographed in front of Che Guevara mural.",
+      "image_path": "data\\real_images\\vn_001110.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.6881,
+      "clip_cosine_similarity": 0.2594,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000861",
+      "caption": "Members of the media gather near the capsized ship.",
+      "image_path": "data\\real_images\\vn_000827.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.6693,
+      "clip_cosine_similarity": 0.2201,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000339",
+      "caption": "The ESPN Zone auction preview in downtown Washington.",
+      "image_path": "data\\real_images\\vn_000585.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.6566,
+      "clip_cosine_similarity": 0.2646,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000345",
+      "caption": "The baseball field is one of the top tourist attractions in the state.",
+      "image_path": "data\\real_images\\vn_000678.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.6384,
+      "clip_cosine_similarity": 0.2317,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_003365",
+      "caption": "Prisoners march during a therapy session.",
+      "image_path": "data\\real_images\\vn_001729.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.6229,
+      "clip_cosine_similarity": 0.2965,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "short_or_generic_caption"
+      ]
+    },
+    {
+      "pair_id": "pair_002851",
+      "caption": "Pat Summitt yells instructions with assistant coach Mickey DeMoss right in the first half of Tennessee s regional final loss to eventual national champion Baylor This would be Summitt s last game with the Volunteers.",
+      "image_path": "data\\real_images\\vn_000298.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.584,
+      "clip_cosine_similarity": 0.2443,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    },
+    {
+      "pair_id": "pair_000925",
+      "caption": "Demonstrators shout at riot police Nkurunziza a Hutu was selected president by Parliament in 2005 He was reelected unopposed in 2010.",
+      "image_path": "data\\real_images\\vn_001950.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.5654,
+      "clip_cosine_similarity": 0.2612,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "numeric_or_date_claim_invisible_in_pixels"
+      ]
+    },
+    {
+      "pair_id": "pair_001161",
+      "caption": "Prosecutor Bernie de la Rionda right demonstrates a possible scenario while questioning Serino.",
+      "image_path": "data\\real_images\\vn_001133.jpg",
+      "topic": "washington_post",
+      "mismatch_type": "pristine",
+      "true_label": 0,
+      "pred_label": 1,
+      "calibrated_mismatch_prob": 0.5549,
+      "clip_cosine_similarity": 0.286,
+      "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+      "tags": [
+        "contextual_ambiguity"
+      ]
+    }
+  ]
+}

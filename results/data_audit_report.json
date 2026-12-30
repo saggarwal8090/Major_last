@@ -1,0 +1,196 @@
+{
+  "manifest_path": "data\\processed\\pair_manifest.csv",
+  "dataset_audit": {
+    "initial_rows": 4000,
+    "retained_rows": 4000,
+    "exclusion_funnel": [
+      {
+        "stage": "raw_input",
+        "remaining": 4000,
+        "excluded": 0
+      },
+      {
+        "stage": "valid_binary_labels",
+        "remaining": 4000,
+        "excluded": 0
+      },
+      {
+        "stage": "non_empty_captions",
+        "remaining": 4000,
+        "excluded": 0
+      },
+      {
+        "stage": "valid_decodable_images",
+        "remaining": 4000,
+        "excluded": 0,
+        "failure_reasons": {}
+      },
+      {
+        "stage": "no_conflicting_labels",
+        "remaining": 4000,
+        "excluded": 0
+      },
+      {
+        "stage": "deduplicated_pairs",
+        "remaining": 4000,
+        "excluded": 0
+      }
+    ],
+    "label_distribution": {
+      "matched_0": 2000,
+      "mismatched_1": 2000
+    },
+    "uniqueness": {
+      "unique_caption_ids": 2000,
+      "unique_image_ids": 2000,
+      "unique_caption_hashes": 2000,
+      "unique_image_md5": 2000,
+      "unique_image_dhash": 1996,
+      "reused_captions": 2000,
+      "reused_images": 2000
+    },
+    "has_verified_event_ids": false,
+    "forbidden_predictive_columns_present": [
+      "label",
+      "similarity_score",
+      "source_dataset"
+    ]
+  },
+  "protocol_a_leakage_audit": {
+    "split_column": "protocol_a_split",
+    "leakage_detected": true,
+    "overlap_by_identity": {
+      "caption_id": {
+        "train_val_overlap": 419,
+        "train_test_overlap": 419,
+        "val_test_overlap": 87,
+        "unique_leaked_identities": 925,
+        "total_unique_identities": 2000
+      },
+      "image_id": {
+        "train_val_overlap": 277,
+        "train_test_overlap": 254,
+        "val_test_overlap": 92,
+        "unique_leaked_identities": 487,
+        "total_unique_identities": 2000
+      },
+      "caption_hash": {
+        "train_val_overlap": 419,
+        "train_test_overlap": 419,
+        "val_test_overlap": 87,
+        "unique_leaked_identities": 925,
+        "total_unique_identities": 2000
+      },
+      "image_md5": {
+        "train_val_overlap": 277,
+        "train_test_overlap": 254,
+        "val_test_overlap": 92,
+        "unique_leaked_identities": 487,
+        "total_unique_identities": 2000
+      },
+      "image_dhash": {
+        "train_val_overlap": 277,
+        "train_test_overlap": 254,
+        "val_test_overlap": 92,
+        "unique_leaked_identities": 487,
+        "total_unique_identities": 1996
+      },
+      "group_id": {
+        "train_val_overlap": 88,
+        "train_test_overlap": 80,
+        "val_test_overlap": 67,
+        "unique_leaked_identities": 101,
+        "total_unique_identities": 119
+      }
+    },
+    "split_class_balance": {
+      "train": {
+        "count": 2800,
+        "matched_0": 1400,
+        "mismatched_1": 1400,
+        "mismatch_rate": 0.5
+      },
+      "val": {
+        "count": 600,
+        "matched_0": 300,
+        "mismatched_1": 300,
+        "mismatch_rate": 0.5
+      },
+      "test": {
+        "count": 600,
+        "matched_0": 300,
+        "mismatched_1": 300,
+        "mismatch_rate": 0.5
+      }
+    }
+  },
+  "protocol_b_leakage_audit": {
+    "split_column": "protocol_b_split",
+    "leakage_detected": false,
+    "overlap_by_identity": {
+      "caption_id": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 2000
+      },
+      "image_id": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 2000
+      },
+      "caption_hash": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 2000
+      },
+      "image_md5": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 2000
+      },
+      "image_dhash": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 1996
+      },
+      "group_id": {
+        "train_val_overlap": 0,
+        "train_test_overlap": 0,
+        "val_test_overlap": 0,
+        "unique_leaked_identities": 0,
+        "total_unique_identities": 119
+      }
+    },
+    "split_class_balance": {
+      "train": {
+        "count": 2802,
+        "matched_0": 1401,
+        "mismatched_1": 1401,
+        "mismatch_rate": 0.5
+      },
+      "val": {
+        "count": 600,
+        "matched_0": 300,
+        "mismatched_1": 300,
+        "mismatch_rate": 0.5
+      },
+      "test": {
+        "count": 598,
+        "matched_0": 299,
+        "mismatched_1": 299,
+        "mismatch_rate": 0.5
+      }
+    }
+  },
+  "split_terminology_note": "group-disjoint (connected-component caption/image/article grouping; no verified external event IDs claimed)"
+}

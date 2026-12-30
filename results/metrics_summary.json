@@ -1,0 +1,2285 @@
+{
+  "positive_class_convention": "1 = Mismatched / Falsified, 0 = Matched / Pristine",
+  "audit_summary": {
+    "manifest_path": "data\\processed\\pair_manifest.csv",
+    "dataset_audit": {
+      "initial_rows": 4000,
+      "retained_rows": 4000,
+      "exclusion_funnel": [
+        {
+          "stage": "raw_input",
+          "remaining": 4000,
+          "excluded": 0
+        },
+        {
+          "stage": "valid_binary_labels",
+          "remaining": 4000,
+          "excluded": 0
+        },
+        {
+          "stage": "non_empty_captions",
+          "remaining": 4000,
+          "excluded": 0
+        },
+        {
+          "stage": "valid_decodable_images",
+          "remaining": 4000,
+          "excluded": 0,
+          "failure_reasons": {}
+        },
+        {
+          "stage": "no_conflicting_labels",
+          "remaining": 4000,
+          "excluded": 0
+        },
+        {
+          "stage": "deduplicated_pairs",
+          "remaining": 4000,
+          "excluded": 0
+        }
+      ],
+      "label_distribution": {
+        "matched_0": 2000,
+        "mismatched_1": 2000
+      },
+      "uniqueness": {
+        "unique_caption_ids": 2000,
+        "unique_image_ids": 2000,
+        "unique_caption_hashes": 2000,
+        "unique_image_md5": 2000,
+        "unique_image_dhash": 1996,
+        "reused_captions": 2000,
+        "reused_images": 2000
+      },
+      "has_verified_event_ids": false,
+      "forbidden_predictive_columns_present": [
+        "label",
+        "similarity_score",
+        "source_dataset"
+      ]
+    },
+    "protocol_a_leakage_audit": {
+      "split_column": "protocol_a_split",
+      "leakage_detected": true,
+      "overlap_by_identity": {
+        "caption_id": {
+          "train_val_overlap": 419,
+          "train_test_overlap": 419,
+          "val_test_overlap": 87,
+          "unique_leaked_identities": 925,
+          "total_unique_identities": 2000
+        },
+        "image_id": {
+          "train_val_overlap": 277,
+          "train_test_overlap": 254,
+          "val_test_overlap": 92,
+          "unique_leaked_identities": 487,
+          "total_unique_identities": 2000
+        },
+        "caption_hash": {
+          "train_val_overlap": 419,
+          "train_test_overlap": 419,
+          "val_test_overlap": 87,
+          "unique_leaked_identities": 925,
+          "total_unique_identities": 2000
+        },
+        "image_md5": {
+          "train_val_overlap": 277,
+          "train_test_overlap": 254,
+          "val_test_overlap": 92,
+          "unique_leaked_identities": 487,
+          "total_unique_identities": 2000
+        },
+        "image_dhash": {
+          "train_val_overlap": 277,
+          "train_test_overlap": 254,
+          "val_test_overlap": 92,
+          "unique_leaked_identities": 487,
+          "total_unique_identities": 1996
+        },
+        "group_id": {
+          "train_val_overlap": 88,
+          "train_test_overlap": 80,
+          "val_test_overlap": 67,
+          "unique_leaked_identities": 101,
+          "total_unique_identities": 119
+        }
+      },
+      "split_class_balance": {
+        "train": {
+          "count": 2800,
+          "matched_0": 1400,
+          "mismatched_1": 1400,
+          "mismatch_rate": 0.5
+        },
+        "val": {
+          "count": 600,
+          "matched_0": 300,
+          "mismatched_1": 300,
+          "mismatch_rate": 0.5
+        },
+        "test": {
+          "count": 600,
+          "matched_0": 300,
+          "mismatched_1": 300,
+          "mismatch_rate": 0.5
+        }
+      }
+    },
+    "protocol_b_leakage_audit": {
+      "split_column": "protocol_b_split",
+      "leakage_detected": false,
+      "overlap_by_identity": {
+        "caption_id": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 2000
+        },
+        "image_id": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 2000
+        },
+        "caption_hash": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 2000
+        },
+        "image_md5": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 2000
+        },
+        "image_dhash": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 1996
+        },
+        "group_id": {
+          "train_val_overlap": 0,
+          "train_test_overlap": 0,
+          "val_test_overlap": 0,
+          "unique_leaked_identities": 0,
+          "total_unique_identities": 119
+        }
+      },
+      "split_class_balance": {
+        "train": {
+          "count": 2802,
+          "matched_0": 1401,
+          "mismatched_1": 1401,
+          "mismatch_rate": 0.5
+        },
+        "val": {
+          "count": 600,
+          "matched_0": 300,
+          "mismatched_1": 300,
+          "mismatch_rate": 0.5
+        },
+        "test": {
+          "count": 598,
+          "matched_0": 299,
+          "mismatched_1": 299,
+          "mismatch_rate": 0.5
+        }
+      }
+    },
+    "split_terminology_note": "group-disjoint (connected-component caption/image/article grouping; no verified external event IDs claimed)"
+  },
+  "production_bundle": {
+    "bundle_version": "3.0.0",
+    "clip_model_name": "openai/clip-vit-base-patch32",
+    "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "cosine_threshold_tau": 0.2778,
+    "models": {
+      "clip_fusion_mlp": {
+        "model_id": "clip_fusion_mlp",
+        "checkpoint_path": "saved_models\\production_bundle\\clip_fusion_mlp.pt",
+        "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+        "trained_protocol": "protocol_b (group-disjoint)",
+        "seed": 42,
+        "temperature": 1.7194,
+        "optimal_threshold": 0.365,
+        "uncertain_low": 0.265,
+        "uncertain_high": 0.465,
+        "test_metrics": {
+          "n_samples": 598,
+          "positive_class": "1 (Mismatched / Falsified)",
+          "threshold": 0.365,
+          "accuracy": 0.8077,
+          "macro_f1": 0.8055,
+          "pos_precision": 0.8898,
+          "pos_recall": 0.7023,
+          "pos_f1": 0.785,
+          "neg_precision": 0.7541,
+          "neg_recall": 0.913,
+          "neg_f1": 0.826,
+          "roc_auc": 0.9098,
+          "pr_auc": 0.9163,
+          "brier_score": 0.1384,
+          "ece": 0.086,
+          "confidence_ece": 0.076,
+          "nll": 0.4269,
+          "confusion_matrix": {
+            "labels": [
+              "Matched (0)",
+              "Mismatched (1)"
+            ],
+            "matrix": [
+              [
+                273,
+                26
+              ],
+              [
+                89,
+                210
+              ]
+            ],
+            "tn": 273,
+            "fp": 26,
+            "fn": 89,
+            "tp": 210
+          },
+          "class_support": {
+            "matched_0": 299,
+            "mismatched_1": 299
+          },
+          "reliability": {
+            "n_bins": 10,
+            "binning": "uniform_[0,1]",
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "positive_class": {
+              "ece": 0.086,
+              "bin_empirical_pos_rate": [
+                0.0,
+                0.1308,
+                0.4545,
+                0.6207,
+                0.5294,
+                0.7143,
+                0.7059,
+                0.8,
+                0.9688,
+                0.9776
+              ],
+              "bin_mean_prob": [
+                0.0926,
+                0.1604,
+                0.2363,
+                0.341,
+                0.44,
+                0.5564,
+                0.6483,
+                0.7672,
+                0.8634,
+                0.9348
+              ],
+              "bin_counts": [
+                4,
+                237,
+                99,
+                29,
+                17,
+                14,
+                17,
+                15,
+                32,
+                134
+              ]
+            },
+            "top_confidence": {
+              "ece": 0.076,
+              "bin_accuracy": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.5806,
+                0.5,
+                0.5789,
+                0.881,
+                0.9783
+              ],
+              "bin_confidence": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.5584,
+                0.6551,
+                0.7642,
+                0.8424,
+                0.934
+              ],
+              "bin_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                31,
+                46,
+                114,
+                269,
+                138
+              ]
+            }
+          },
+          "inference_ms_per_sample": 0.0331
+        }
+      },
+      "text_only": {
+        "model_id": "text_only",
+        "checkpoint_path": "saved_models\\production_bundle\\text_only.pt",
+        "checkpoint_sha256": "9973860a646789e1b3578fb2e9e82ff844c41b30d5f1b0e6b8a31278051c9b1e",
+        "trained_protocol": "protocol_b (group-disjoint)",
+        "seed": 42,
+        "temperature": 1.0,
+        "optimal_threshold": 0.5,
+        "uncertain_low": 0.4,
+        "uncertain_high": 0.6,
+        "test_metrics": {
+          "n_samples": 598,
+          "positive_class": "1 (Mismatched / Falsified)",
+          "threshold": 0.5,
+          "accuracy": 0.5,
+          "macro_f1": 0.499,
+          "pos_precision": 0.5,
+          "pos_recall": 0.4548,
+          "pos_f1": 0.4764,
+          "neg_precision": 0.5,
+          "neg_recall": 0.5452,
+          "neg_f1": 0.5216,
+          "roc_auc": 0.5,
+          "pr_auc": 0.5,
+          "brier_score": 0.2501,
+          "ece": 0.0062,
+          "confidence_ece": 0.0062,
+          "nll": 0.6933,
+          "confusion_matrix": {
+            "labels": [
+              "Matched (0)",
+              "Mismatched (1)"
+            ],
+            "matrix": [
+              [
+                163,
+                136
+              ],
+              [
+                163,
+                136
+              ]
+            ],
+            "tn": 163,
+            "fp": 136,
+            "fn": 163,
+            "tp": 136
+          },
+          "class_support": {
+            "matched_0": 299,
+            "mismatched_1": 299
+          },
+          "reliability": {
+            "n_bins": 10,
+            "binning": "uniform_[0,1]",
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "positive_class": {
+              "ece": 0.0062,
+              "bin_empirical_pos_rate": [
+                null,
+                null,
+                null,
+                null,
+                0.5,
+                0.5,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_mean_prob": [
+                null,
+                null,
+                null,
+                null,
+                0.4944,
+                0.5068,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_counts": [
+                0,
+                0,
+                0,
+                0,
+                326,
+                272,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "top_confidence": {
+              "ece": 0.0062,
+              "bin_accuracy": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.5,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_confidence": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.5062,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                598,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "inference_ms_per_sample": 0.0187
+        }
+      },
+      "image_only": {
+        "model_id": "image_only",
+        "checkpoint_path": "saved_models\\production_bundle\\image_only.pt",
+        "checkpoint_sha256": "0d9965c10eff9b04a52b3057f7e7e76e8641168786e6dad1d296dee2fd670b60",
+        "trained_protocol": "protocol_b (group-disjoint)",
+        "seed": 42,
+        "temperature": 12.5703,
+        "optimal_threshold": 0.5,
+        "uncertain_low": 0.4,
+        "uncertain_high": 0.6,
+        "test_metrics": {
+          "n_samples": 598,
+          "positive_class": "1 (Mismatched / Falsified)",
+          "threshold": 0.5,
+          "accuracy": 0.4381,
+          "macro_f1": 0.3735,
+          "pos_precision": 0.3271,
+          "pos_recall": 0.1171,
+          "pos_f1": 0.1724,
+          "neg_precision": 0.4623,
+          "neg_recall": 0.7592,
+          "neg_f1": 0.5747,
+          "roc_auc": 0.4148,
+          "pr_auc": 0.449,
+          "brier_score": 0.2528,
+          "ece": 0.0747,
+          "confidence_ece": 0.0747,
+          "nll": 0.6988,
+          "confusion_matrix": {
+            "labels": [
+              "Matched (0)",
+              "Mismatched (1)"
+            ],
+            "matrix": [
+              [
+                227,
+                72
+              ],
+              [
+                264,
+                35
+              ]
+            ],
+            "tn": 227,
+            "fp": 72,
+            "fn": 264,
+            "tp": 35
+          },
+          "class_support": {
+            "matched_0": 299,
+            "mismatched_1": 299
+          },
+          "reliability": {
+            "n_bins": 10,
+            "binning": "uniform_[0,1]",
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "positive_class": {
+              "ece": 0.0747,
+              "bin_empirical_pos_rate": [
+                null,
+                null,
+                null,
+                null,
+                0.5377,
+                0.3271,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_mean_prob": [
+                null,
+                null,
+                null,
+                null,
+                0.4861,
+                0.5077,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_counts": [
+                0,
+                0,
+                0,
+                0,
+                491,
+                107,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "top_confidence": {
+              "ece": 0.0747,
+              "bin_accuracy": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.4381,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_confidence": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                0.5128,
+                null,
+                null,
+                null,
+                null
+              ],
+              "bin_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                598,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "inference_ms_per_sample": 0.0173
+        }
+      }
+    }
+  },
+  "protocol_a_comparison": [
+    {
+      "model_id": "clip_cosine",
+      "name": "CLIP Cosine Similarity Baseline",
+      "category": "similarity_baseline",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 1,
+      "accuracy": {
+        "mean": 0.7867,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.7854,
+        "std": 0.0
+      },
+      "pos_precision": {
+        "mean": 0.7486,
+        "std": 0.0
+      },
+      "pos_recall": {
+        "mean": 0.8633,
+        "std": 0.0
+      },
+      "pos_f1": {
+        "mean": 0.8019,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.8832,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.8918,
+        "std": 0.0
+      },
+      "brier_score": {
+        "mean": 0.1484,
+        "std": 0.0
+      },
+      "ece": {
+        "mean": 0.0798,
+        "std": 0.0
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            213,
+            87
+          ],
+          [
+            41,
+            259
+          ]
+        ],
+        "tn": 213,
+        "fp": 87,
+        "fn": 41,
+        "tp": 259
+      },
+      "representative_latency_ms": 0.0154
+    },
+    {
+      "model_id": "text_only",
+      "name": "Text-Only Classifier (Shortcut Control)",
+      "category": "unimodal_control",
+      "legitimate_pair_judgement": false,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.435,
+        "std": 0.0116
+      },
+      "macro_f1": {
+        "mean": 0.4221,
+        "std": 0.01
+      },
+      "pos_precision": {
+        "mean": 0.4266,
+        "std": 0.0201
+      },
+      "pos_recall": {
+        "mean": 0.4089,
+        "std": 0.145
+      },
+      "pos_f1": {
+        "mean": 0.4079,
+        "std": 0.0792
+      },
+      "roc_auc": {
+        "mean": 0.4081,
+        "std": 0.0237
+      },
+      "pr_auc": {
+        "mean": 0.4344,
+        "std": 0.0179
+      },
+      "brier_score": {
+        "mean": 0.2503,
+        "std": 0.0001
+      },
+      "ece": {
+        "mean": 0.0665,
+        "std": 0.0116
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            182,
+            118
+          ],
+          [
+            212,
+            88
+          ]
+        ],
+        "tn": 182,
+        "fp": 118,
+        "fn": 212,
+        "tp": 88
+      },
+      "representative_latency_ms": 0.0169
+    },
+    {
+      "model_id": "image_only",
+      "name": "Image-Only Classifier (Shortcut Control)",
+      "category": "unimodal_control",
+      "legitimate_pair_judgement": false,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.6478,
+        "std": 0.0088
+      },
+      "macro_f1": {
+        "mean": 0.6252,
+        "std": 0.0058
+      },
+      "pos_precision": {
+        "mean": 0.7934,
+        "std": 0.046
+      },
+      "pos_recall": {
+        "mean": 0.4033,
+        "std": 0.017
+      },
+      "pos_f1": {
+        "mean": 0.5337,
+        "std": 0.0076
+      },
+      "roc_auc": {
+        "mean": 0.6621,
+        "std": 0.0078
+      },
+      "pr_auc": {
+        "mean": 0.7307,
+        "std": 0.0026
+      },
+      "brier_score": {
+        "mean": 0.2189,
+        "std": 0.0015
+      },
+      "ece": {
+        "mean": 0.0803,
+        "std": 0.021
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            259,
+            41
+          ],
+          [
+            177,
+            123
+          ]
+        ],
+        "tn": 259,
+        "fp": 41,
+        "fn": 177,
+        "tp": 123
+      },
+      "representative_latency_ms": 0.0208
+    },
+    {
+      "model_id": "clip_fusion_mlp",
+      "name": "CLIP Fusion MLP [zt; zv; zt*zv; s(t,v)] (1537-d)",
+      "category": "multimodal_fusion",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.7694,
+        "std": 0.0075
+      },
+      "macro_f1": {
+        "mean": 0.7684,
+        "std": 0.0082
+      },
+      "pos_precision": {
+        "mean": 0.7843,
+        "std": 0.0357
+      },
+      "pos_recall": {
+        "mean": 0.7511,
+        "std": 0.0684
+      },
+      "pos_f1": {
+        "mean": 0.7638,
+        "std": 0.0218
+      },
+      "roc_auc": {
+        "mean": 0.8769,
+        "std": 0.0075
+      },
+      "pr_auc": {
+        "mean": 0.8901,
+        "std": 0.0032
+      },
+      "brier_score": {
+        "mean": 0.1466,
+        "std": 0.0039
+      },
+      "ece": {
+        "mean": 0.0762,
+        "std": 0.0167
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            261,
+            39
+          ],
+          [
+            103,
+            197
+          ]
+        ],
+        "tn": 261,
+        "fp": 39,
+        "fn": 103,
+        "tp": 197
+      },
+      "representative_latency_ms": 0.0318
+    },
+    {
+      "model_id": "clip_fusion_no_sim",
+      "name": "Fusion Without Explicit Similarity [zt; zv; zt*zv] (1536-d)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.7644,
+        "std": 0.0104
+      },
+      "macro_f1": {
+        "mean": 0.7624,
+        "std": 0.0117
+      },
+      "pos_precision": {
+        "mean": 0.8185,
+        "std": 0.0137
+      },
+      "pos_recall": {
+        "mean": 0.6811,
+        "std": 0.0453
+      },
+      "pos_f1": {
+        "mean": 0.7423,
+        "std": 0.0207
+      },
+      "roc_auc": {
+        "mean": 0.8378,
+        "std": 0.0075
+      },
+      "pr_auc": {
+        "mean": 0.8751,
+        "std": 0.0058
+      },
+      "brier_score": {
+        "mean": 0.1593,
+        "std": 0.0061
+      },
+      "ece": {
+        "mean": 0.0648,
+        "std": 0.0251
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            244,
+            56
+          ],
+          [
+            77,
+            223
+          ]
+        ],
+        "tn": 244,
+        "fp": 56,
+        "fn": 77,
+        "tp": 223
+      },
+      "representative_latency_ms": 0.0258
+    },
+    {
+      "model_id": "clip_fusion_concat_only",
+      "name": "Concatenation Only [zt; zv] (1024-d)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.6589,
+        "std": 0.009
+      },
+      "macro_f1": {
+        "mean": 0.6361,
+        "std": 0.0102
+      },
+      "pos_precision": {
+        "mean": 0.819,
+        "std": 0.0356
+      },
+      "pos_recall": {
+        "mean": 0.41,
+        "std": 0.0237
+      },
+      "pos_f1": {
+        "mean": 0.5455,
+        "std": 0.0174
+      },
+      "roc_auc": {
+        "mean": 0.6546,
+        "std": 0.0052
+      },
+      "pr_auc": {
+        "mean": 0.7378,
+        "std": 0.0059
+      },
+      "brier_score": {
+        "mean": 0.2172,
+        "std": 0.0017
+      },
+      "ece": {
+        "mean": 0.1045,
+        "std": 0.0178
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            282,
+            18
+          ],
+          [
+            181,
+            119
+          ]
+        ],
+        "tn": 282,
+        "fp": 18,
+        "fn": 181,
+        "tp": 119
+      },
+      "representative_latency_ms": 0.0229
+    },
+    {
+      "model_id": "bert_clip_alignment",
+      "name": "Trained Alignment (MPNet/BERT Text + CLIP Image)",
+      "category": "trained_alignment",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.7389,
+        "std": 0.0028
+      },
+      "macro_f1": {
+        "mean": 0.7279,
+        "std": 0.0022
+      },
+      "pos_precision": {
+        "mean": 0.8999,
+        "std": 0.0133
+      },
+      "pos_recall": {
+        "mean": 0.5378,
+        "std": 0.0042
+      },
+      "pos_f1": {
+        "mean": 0.6732,
+        "std": 0.0013
+      },
+      "roc_auc": {
+        "mean": 0.7555,
+        "std": 0.0013
+      },
+      "pr_auc": {
+        "mean": 0.8244,
+        "std": 0.0031
+      },
+      "brier_score": {
+        "mean": 0.187,
+        "std": 0.0017
+      },
+      "ece": {
+        "mean": 0.1024,
+        "std": 0.0053
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            284,
+            16
+          ],
+          [
+            140,
+            160
+          ]
+        ],
+        "tn": 284,
+        "fp": 16,
+        "fn": 140,
+        "tp": 160
+      },
+      "representative_latency_ms": 0.0249
+    },
+    {
+      "model_id": "low_rank_bilinear_fusion",
+      "name": "Low-Rank Multimodal Bilinear Fusion (Reference-Inspired)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.7534,
+        "std": 0.0131
+      },
+      "macro_f1": {
+        "mean": 0.7469,
+        "std": 0.0176
+      },
+      "pos_precision": {
+        "mean": 0.8554,
+        "std": 0.0562
+      },
+      "pos_recall": {
+        "mean": 0.6233,
+        "std": 0.099
+      },
+      "pos_f1": {
+        "mean": 0.7125,
+        "std": 0.0405
+      },
+      "roc_auc": {
+        "mean": 0.8691,
+        "std": 0.0093
+      },
+      "pr_auc": {
+        "mean": 0.8869,
+        "std": 0.005
+      },
+      "brier_score": {
+        "mean": 0.1485,
+        "std": 0.0027
+      },
+      "ece": {
+        "mean": 0.0723,
+        "std": 0.0085
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            282,
+            18
+          ],
+          [
+            134,
+            166
+          ]
+        ],
+        "tn": 282,
+        "fp": 18,
+        "fn": 134,
+        "tp": 166
+      },
+      "representative_latency_ms": 0.0226
+    }
+  ],
+  "protocol_b_comparison": [
+    {
+      "model_id": "clip_cosine",
+      "name": "CLIP Cosine Similarity Baseline",
+      "category": "similarity_baseline",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 1,
+      "accuracy": {
+        "mean": 0.8411,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.8411,
+        "std": 0.0
+      },
+      "pos_precision": {
+        "mean": 0.829,
+        "std": 0.0
+      },
+      "pos_recall": {
+        "mean": 0.8595,
+        "std": 0.0
+      },
+      "pos_f1": {
+        "mean": 0.844,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.9255,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.929,
+        "std": 0.0
+      },
+      "brier_score": {
+        "mean": 0.1296,
+        "std": 0.0
+      },
+      "ece": {
+        "mean": 0.1251,
+        "std": 0.0
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            246,
+            53
+          ],
+          [
+            42,
+            257
+          ]
+        ],
+        "tn": 246,
+        "fp": 53,
+        "fn": 42,
+        "tp": 257
+      },
+      "representative_latency_ms": 0.0165
+    },
+    {
+      "model_id": "text_only",
+      "name": "Text-Only Classifier (Shortcut Control)",
+      "category": "unimodal_control",
+      "legitimate_pair_judgement": false,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.498,
+        "std": 0.0021
+      },
+      "pos_precision": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "pos_recall": {
+        "mean": 0.5117,
+        "std": 0.0625
+      },
+      "pos_f1": {
+        "mean": 0.504,
+        "std": 0.0295
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "brier_score": {
+        "mean": 0.2503,
+        "std": 0.0002
+      },
+      "ece": {
+        "mean": 0.0114,
+        "std": 0.0052
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            163,
+            136
+          ],
+          [
+            163,
+            136
+          ]
+        ],
+        "tn": 163,
+        "fp": 136,
+        "fn": 163,
+        "tp": 136
+      },
+      "representative_latency_ms": 0.0187
+    },
+    {
+      "model_id": "image_only",
+      "name": "Image-Only Classifier (Shortcut Control)",
+      "category": "unimodal_control",
+      "legitimate_pair_judgement": false,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.4509,
+        "std": 0.0103
+      },
+      "macro_f1": {
+        "mean": 0.4132,
+        "std": 0.0346
+      },
+      "pos_precision": {
+        "mean": 0.3918,
+        "std": 0.0519
+      },
+      "pos_recall": {
+        "mean": 0.2207,
+        "std": 0.1049
+      },
+      "pos_f1": {
+        "mean": 0.2749,
+        "std": 0.0967
+      },
+      "roc_auc": {
+        "mean": 0.4301,
+        "std": 0.036
+      },
+      "pr_auc": {
+        "mean": 0.4563,
+        "std": 0.0179
+      },
+      "brier_score": {
+        "mean": 0.2531,
+        "std": 0.0005
+      },
+      "ece": {
+        "mean": 0.072,
+        "std": 0.0083
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            227,
+            72
+          ],
+          [
+            264,
+            35
+          ]
+        ],
+        "tn": 227,
+        "fp": 72,
+        "fn": 264,
+        "tp": 35
+      },
+      "representative_latency_ms": 0.0173
+    },
+    {
+      "model_id": "clip_fusion_mlp",
+      "name": "CLIP Fusion MLP [zt; zv; zt*zv; s(t,v)] (1537-d)",
+      "category": "multimodal_fusion",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.8177,
+        "std": 0.0082
+      },
+      "macro_f1": {
+        "mean": 0.8165,
+        "std": 0.0086
+      },
+      "pos_precision": {
+        "mean": 0.8742,
+        "std": 0.0283
+      },
+      "pos_recall": {
+        "mean": 0.7447,
+        "std": 0.0371
+      },
+      "pos_f1": {
+        "mean": 0.803,
+        "std": 0.0128
+      },
+      "roc_auc": {
+        "mean": 0.9147,
+        "std": 0.0034
+      },
+      "pr_auc": {
+        "mean": 0.92,
+        "std": 0.0026
+      },
+      "brier_score": {
+        "mean": 0.1294,
+        "std": 0.0064
+      },
+      "ece": {
+        "mean": 0.0802,
+        "std": 0.0063
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            273,
+            26
+          ],
+          [
+            89,
+            210
+          ]
+        ],
+        "tn": 273,
+        "fp": 26,
+        "fn": 89,
+        "tp": 210
+      },
+      "representative_latency_ms": 0.0331
+    },
+    {
+      "model_id": "clip_fusion_no_sim",
+      "name": "Fusion Without Explicit Similarity [zt; zv; zt*zv] (1536-d)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.8127,
+        "std": 0.0047
+      },
+      "macro_f1": {
+        "mean": 0.8116,
+        "std": 0.0045
+      },
+      "pos_precision": {
+        "mean": 0.8681,
+        "std": 0.0153
+      },
+      "pos_recall": {
+        "mean": 0.738,
+        "std": 0.0103
+      },
+      "pos_f1": {
+        "mean": 0.7976,
+        "std": 0.0039
+      },
+      "roc_auc": {
+        "mean": 0.8851,
+        "std": 0.0013
+      },
+      "pr_auc": {
+        "mean": 0.898,
+        "std": 0.0021
+      },
+      "brier_score": {
+        "mean": 0.1393,
+        "std": 0.0021
+      },
+      "ece": {
+        "mean": 0.0477,
+        "std": 0.0059
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            271,
+            28
+          ],
+          [
+            80,
+            219
+          ]
+        ],
+        "tn": 271,
+        "fp": 28,
+        "fn": 80,
+        "tp": 219
+      },
+      "representative_latency_ms": 0.0228
+    },
+    {
+      "model_id": "clip_fusion_concat_only",
+      "name": "Concatenation Only [zt; zv] (1024-d)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.5178,
+        "std": 0.0088
+      },
+      "macro_f1": {
+        "mean": 0.501,
+        "std": 0.0249
+      },
+      "pos_precision": {
+        "mean": 0.5201,
+        "std": 0.0064
+      },
+      "pos_recall": {
+        "mean": 0.4838,
+        "std": 0.1813
+      },
+      "pos_f1": {
+        "mean": 0.4799,
+        "std": 0.1152
+      },
+      "roc_auc": {
+        "mean": 0.5198,
+        "std": 0.0261
+      },
+      "pr_auc": {
+        "mean": 0.5242,
+        "std": 0.0292
+      },
+      "brier_score": {
+        "mean": 0.2496,
+        "std": 0.0006
+      },
+      "ece": {
+        "mean": 0.0201,
+        "std": 0.0161
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            237,
+            62
+          ],
+          [
+            231,
+            68
+          ]
+        ],
+        "tn": 237,
+        "fp": 62,
+        "fn": 231,
+        "tp": 68
+      },
+      "representative_latency_ms": 0.02
+    },
+    {
+      "model_id": "bert_clip_alignment",
+      "name": "Trained Alignment (MPNet/BERT Text + CLIP Image)",
+      "category": "trained_alignment",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.7408,
+        "std": 0.0144
+      },
+      "macro_f1": {
+        "mean": 0.7387,
+        "std": 0.0152
+      },
+      "pos_precision": {
+        "mean": 0.7641,
+        "std": 0.0535
+      },
+      "pos_recall": {
+        "mean": 0.7135,
+        "std": 0.0799
+      },
+      "pos_f1": {
+        "mean": 0.7319,
+        "std": 0.0239
+      },
+      "roc_auc": {
+        "mean": 0.8167,
+        "std": 0.0158
+      },
+      "pr_auc": {
+        "mean": 0.848,
+        "std": 0.0117
+      },
+      "brier_score": {
+        "mean": 0.1738,
+        "std": 0.0074
+      },
+      "ece": {
+        "mean": 0.0629,
+        "std": 0.0128
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            195,
+            104
+          ],
+          [
+            61,
+            238
+          ]
+        ],
+        "tn": 195,
+        "fp": 104,
+        "fn": 61,
+        "tp": 238
+      },
+      "representative_latency_ms": 0.0231
+    },
+    {
+      "model_id": "low_rank_bilinear_fusion",
+      "name": "Low-Rank Multimodal Bilinear Fusion (Reference-Inspired)",
+      "category": "ablation",
+      "legitimate_pair_judgement": true,
+      "n_seeds": 3,
+      "accuracy": {
+        "mean": 0.8294,
+        "std": 0.0089
+      },
+      "macro_f1": {
+        "mean": 0.8286,
+        "std": 0.0095
+      },
+      "pos_precision": {
+        "mean": 0.8787,
+        "std": 0.0079
+      },
+      "pos_recall": {
+        "mean": 0.7648,
+        "std": 0.0287
+      },
+      "pos_f1": {
+        "mean": 0.8174,
+        "std": 0.0134
+      },
+      "roc_auc": {
+        "mean": 0.9164,
+        "std": 0.0038
+      },
+      "pr_auc": {
+        "mean": 0.9239,
+        "std": 0.003
+      },
+      "brier_score": {
+        "mean": 0.1309,
+        "std": 0.0064
+      },
+      "ece": {
+        "mean": 0.0839,
+        "std": 0.025
+      },
+      "representative_confusion_matrix": {
+        "labels": [
+          "Matched (0)",
+          "Mismatched (1)"
+        ],
+        "matrix": [
+          [
+            264,
+            35
+          ],
+          [
+            60,
+            239
+          ]
+        ],
+        "tn": 264,
+        "fp": 35,
+        "fn": 60,
+        "tp": 239
+      },
+      "representative_latency_ms": 0.031
+    }
+  ],
+  "calibration_comparison": {
+    "protocol_a": {
+      "temperature": 1.2409,
+      "val_nll_before": 0.4652,
+      "val_nll_after": 0.4577,
+      "test_uncalibrated": {
+        "ece": 0.0805,
+        "confidence_ece": 0.0777,
+        "brier_score": 0.1558,
+        "nll": 0.4611,
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.0805,
+            "bin_empirical_pos_rate": [
+              0.0444,
+              0.1802,
+              0.5116,
+              0.4318,
+              0.4118,
+              0.4615,
+              0.2667,
+              0.7619,
+              0.7368,
+              0.9742
+            ],
+            "bin_mean_prob": [
+              0.0812,
+              0.1482,
+              0.2446,
+              0.3491,
+              0.4489,
+              0.5621,
+              0.6591,
+              0.7524,
+              0.8546,
+              0.9551
+            ],
+            "bin_counts": [
+              45,
+              172,
+              86,
+              44,
+              17,
+              26,
+              15,
+              21,
+              19,
+              155
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.0777,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5116,
+              0.4915,
+              0.5421,
+              0.8115,
+              0.97
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5578,
+              0.653,
+              0.7548,
+              0.8521,
+              0.9469
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              43,
+              59,
+              107,
+              191,
+              200
+            ]
+          }
+        }
+      },
+      "test_calibrated": {
+        "ece": 0.0983,
+        "confidence_ece": 0.0867,
+        "brier_score": 0.1522,
+        "nll": 0.4578,
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.0983,
+            "bin_empirical_pos_rate": [
+              0.0,
+              0.0942,
+              0.3953,
+              0.4918,
+              0.3103,
+              0.4286,
+              0.55,
+              0.619,
+              0.8958,
+              0.9916
+            ],
+            "bin_mean_prob": [
+              0.0925,
+              0.1647,
+              0.2426,
+              0.3428,
+              0.4382,
+              0.5534,
+              0.6509,
+              0.7435,
+              0.8664,
+              0.9362
+            ],
+            "bin_counts": [
+              7,
+              138,
+              129,
+              61,
+              29,
+              28,
+              20,
+              21,
+              48,
+              119
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.0867,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5614,
+              0.5185,
+              0.6067,
+              0.9032,
+              0.9921
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5577,
+              0.6557,
+              0.7555,
+              0.8433,
+              0.9346
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              57,
+              81,
+              150,
+              186,
+              126
+            ]
+          }
+        }
+      }
+    },
+    "protocol_b": {
+      "temperature": 1.7194,
+      "val_nll_before": 0.4976,
+      "val_nll_after": 0.4372,
+      "test_uncalibrated": {
+        "ece": 0.1172,
+        "confidence_ece": 0.1118,
+        "brier_score": 0.154,
+        "nll": 0.4781,
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.1172,
+            "bin_empirical_pos_rate": [
+              0.1648,
+              0.4545,
+              0.5909,
+              0.5714,
+              0.5,
+              0.7143,
+              0.7778,
+              0.6667,
+              0.8,
+              0.9708
+            ],
+            "bin_mean_prob": [
+              0.0589,
+              0.1317,
+              0.2442,
+              0.3626,
+              0.4402,
+              0.5662,
+              0.6384,
+              0.7473,
+              0.8727,
+              0.9812
+            ],
+            "bin_counts": [
+              267,
+              77,
+              22,
+              14,
+              6,
+              7,
+              9,
+              15,
+              10,
+              171
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.1118,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.6154,
+              0.5652,
+              0.5135,
+              0.5747,
+              0.8881
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5632,
+              0.6378,
+              0.7524,
+              0.8688,
+              0.9568
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              23,
+              37,
+              87,
+              438
+            ]
+          }
+        }
+      },
+      "test_calibrated": {
+        "ece": 0.086,
+        "confidence_ece": 0.076,
+        "brier_score": 0.1384,
+        "nll": 0.4269,
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.086,
+            "bin_empirical_pos_rate": [
+              0.0,
+              0.1308,
+              0.4545,
+              0.6207,
+              0.5294,
+              0.7143,
+              0.7059,
+              0.8,
+              0.9688,
+              0.9776
+            ],
+            "bin_mean_prob": [
+              0.0926,
+              0.1604,
+              0.2363,
+              0.341,
+              0.44,
+              0.5564,
+              0.6483,
+              0.7672,
+              0.8634,
+              0.9348
+            ],
+            "bin_counts": [
+              4,
+              237,
+              99,
+              29,
+              17,
+              14,
+              17,
+              15,
+              32,
+              134
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.076,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5806,
+              0.5,
+              0.5789,
+              0.881,
+              0.9783
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5584,
+              0.6551,
+              0.7642,
+              0.8424,
+              0.934
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              31,
+              46,
+              114,
+              269,
+              138
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cosine_separation_protocol_b": {
+    "mean_matched": 0.313,
+    "mean_mismatched": 0.1839,
+    "gap": 0.1291
+  },
+  "error_analysis_overview": {
+    "total_test_samples": 598,
+    "total_errors": 115,
+    "false_positive_count": 26,
+    "false_negative_count": 89,
+    "error_tag_frequencies": {
+      "misleadingly_high_clip_similarity": 80,
+      "high_confidence_error": 35,
+      "numeric_or_date_claim_invisible_in_pixels": 32,
+      "contextual_ambiguity": 23,
+      "short_or_generic_caption": 7,
+      "abstract_caption_or_visually_generic_pair": 3
+    },
+    "sample_false_negatives": [
+      {
+        "pair_id": "pair_002852",
+        "caption": "Pat Summitt yells instructions with assistant coach Mickey DeMoss right in the first half of Tennessee s regional final loss to eventual national champion Baylor This would be Summitt s last game with the Volunteers.",
+        "image_path": "data\\real_images\\vn_000709.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "clip_text_image_hard_mismatch",
+        "true_label": 1,
+        "pred_label": 0,
+        "calibrated_mismatch_prob": 0.1388,
+        "clip_cosine_similarity": 0.3493,
+        "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+        "tags": [
+          "misleadingly_high_clip_similarity",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_002506",
+        "caption": "Russian forward Alexander Ovechkin shoots against Norway s goalie Lars Haugen during the men s ice hockey playoffs qualification match Russia defeated Norway 40.",
+        "image_path": "data\\real_images\\vn_001963.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "clip_text_image_hard_mismatch",
+        "true_label": 1,
+        "pred_label": 0,
+        "calibrated_mismatch_prob": 0.1556,
+        "clip_cosine_similarity": 0.3229,
+        "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+        "tags": [
+          "numeric_or_date_claim_invisible_in_pixels",
+          "misleadingly_high_clip_similarity",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000776",
+        "caption": "Attorney General Eric Holder right listens as Education Secretary Arne Duncan speaks with reporters Dec 8 at the Northern Virginia Juvenile Detention Center in Alexandria where Holder and Duncan announced guidelines on education for youth in detention facilities.",
+        "image_path": "data\\real_images\\vn_000116.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "clip_text_image_hard_mismatch",
+        "true_label": 1,
+        "pred_label": 0,
+        "calibrated_mismatch_prob": 0.1567,
+        "clip_cosine_similarity": 0.3217,
+        "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+        "tags": [
+          "numeric_or_date_claim_invisible_in_pixels",
+          "misleadingly_high_clip_similarity",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000604",
+        "caption": "Secretary of State John F Kerry talks with Iranian Foreign Minister Mohammad Javad Zarif.",
+        "image_path": "data\\real_images\\vn_001703.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "clip_text_image_hard_mismatch",
+        "true_label": 1,
+        "pred_label": 0,
+        "calibrated_mismatch_prob": 0.1672,
+        "clip_cosine_similarity": 0.3095,
+        "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+        "tags": [
+          "misleadingly_high_clip_similarity",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000612",
+        "caption": "German tourist Quint Siess carries hitchBot to his car for hitchBot s first US ride as Siess s traveling companions Vicky Siess center and Sarah Strempel stand by in Marblehead.",
+        "image_path": "data\\real_images\\vn_001926.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "clip_text_image_hard_mismatch",
+        "true_label": 1,
+        "pred_label": 0,
+        "calibrated_mismatch_prob": 0.1673,
+        "clip_cosine_similarity": 0.326,
+        "error_type": "False Negative (Mismatched missed as Matched - TC-06)",
+        "tags": [
+          "misleadingly_high_clip_similarity",
+          "high_confidence_error"
+        ]
+      }
+    ],
+    "sample_false_positives": [
+      {
+        "pair_id": "pair_000415",
+        "caption": "Looking for America The former superintendent of Ellis Island.",
+        "image_path": "data\\real_images\\vn_001385.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "pristine",
+        "true_label": 0,
+        "pred_label": 1,
+        "calibrated_mismatch_prob": 0.9335,
+        "clip_cosine_similarity": 0.1179,
+        "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+        "tags": [
+          "abstract_caption_or_visually_generic_pair",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000817",
+        "caption": "Alexandra Cheppa of Alexandria carries a tray of cupcakes while Mark Lawson of Silver Spring works behind her.",
+        "image_path": "data\\real_images\\vn_000260.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "pristine",
+        "true_label": 0,
+        "pred_label": 1,
+        "calibrated_mismatch_prob": 0.9306,
+        "clip_cosine_similarity": 0.1337,
+        "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+        "tags": [
+          "abstract_caption_or_visually_generic_pair",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000367",
+        "caption": "A pack of tigers eye a live chicken that a tourist purchased for 60 RMB.",
+        "image_path": "data\\real_images\\vn_000918.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "pristine",
+        "true_label": 0,
+        "pred_label": 1,
+        "calibrated_mismatch_prob": 0.9105,
+        "clip_cosine_similarity": 0.171,
+        "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+        "tags": [
+          "numeric_or_date_claim_invisible_in_pixels",
+          "abstract_caption_or_visually_generic_pair",
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_000409",
+        "caption": "A trash can overflows with used pillows in the wake of a fierce pillow fight in Washington.",
+        "image_path": "data\\real_images\\vn_001299.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "pristine",
+        "true_label": 0,
+        "pred_label": 1,
+        "calibrated_mismatch_prob": 0.8454,
+        "clip_cosine_similarity": 0.2622,
+        "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+        "tags": [
+          "high_confidence_error"
+        ]
+      },
+      {
+        "pair_id": "pair_003953",
+        "caption": "NBC Nightly news anchor Brian Williams second from right hurries into the funeral.",
+        "image_path": "data\\real_images\\vn_001141.jpg",
+        "topic": "washington_post",
+        "mismatch_type": "pristine",
+        "true_label": 0,
+        "pred_label": 1,
+        "calibrated_mismatch_prob": 0.7966,
+        "clip_cosine_similarity": 0.3062,
+        "error_type": "False Positive (Matched flagged as Mismatched - TC-07)",
+        "tags": [
+          "contextual_ambiguity"
+        ]
+      }
+    ]
+  }
+}

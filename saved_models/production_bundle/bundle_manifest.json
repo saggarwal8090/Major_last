@@ -1,0 +1,458 @@
+{
+  "bundle_version": "3.0.0",
+  "clip_model_name": "openai/clip-vit-base-patch32",
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "cosine_threshold_tau": 0.2778,
+  "models": {
+    "clip_fusion_mlp": {
+      "model_id": "clip_fusion_mlp",
+      "checkpoint_path": "saved_models\\production_bundle\\clip_fusion_mlp.pt",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "trained_protocol": "protocol_b (group-disjoint)",
+      "seed": 42,
+      "temperature": 1.7194,
+      "optimal_threshold": 0.365,
+      "uncertain_low": 0.265,
+      "uncertain_high": 0.465,
+      "test_metrics": {
+        "n_samples": 598,
+        "positive_class": "1 (Mismatched / Falsified)",
+        "threshold": 0.365,
+        "accuracy": 0.8077,
+        "macro_f1": 0.8055,
+        "pos_precision": 0.8898,
+        "pos_recall": 0.7023,
+        "pos_f1": 0.785,
+        "neg_precision": 0.7541,
+        "neg_recall": 0.913,
+        "neg_f1": 0.826,
+        "roc_auc": 0.9098,
+        "pr_auc": 0.9163,
+        "brier_score": 0.1384,
+        "ece": 0.086,
+        "confidence_ece": 0.076,
+        "nll": 0.4269,
+        "confusion_matrix": {
+          "labels": [
+            "Matched (0)",
+            "Mismatched (1)"
+          ],
+          "matrix": [
+            [
+              273,
+              26
+            ],
+            [
+              89,
+              210
+            ]
+          ],
+          "tn": 273,
+          "fp": 26,
+          "fn": 89,
+          "tp": 210
+        },
+        "class_support": {
+          "matched_0": 299,
+          "mismatched_1": 299
+        },
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.086,
+            "bin_empirical_pos_rate": [
+              0.0,
+              0.1308,
+              0.4545,
+              0.6207,
+              0.5294,
+              0.7143,
+              0.7059,
+              0.8,
+              0.9688,
+              0.9776
+            ],
+            "bin_mean_prob": [
+              0.0926,
+              0.1604,
+              0.2363,
+              0.341,
+              0.44,
+              0.5564,
+              0.6483,
+              0.7672,
+              0.8634,
+              0.9348
+            ],
+            "bin_counts": [
+              4,
+              237,
+              99,
+              29,
+              17,
+              14,
+              17,
+              15,
+              32,
+              134
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.076,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5806,
+              0.5,
+              0.5789,
+              0.881,
+              0.9783
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5584,
+              0.6551,
+              0.7642,
+              0.8424,
+              0.934
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              31,
+              46,
+              114,
+              269,
+              138
+            ]
+          }
+        },
+        "inference_ms_per_sample": 0.0331
+      }
+    },
+    "text_only": {
+      "model_id": "text_only",
+      "checkpoint_path": "saved_models\\production_bundle\\text_only.pt",
+      "checkpoint_sha256": "9973860a646789e1b3578fb2e9e82ff844c41b30d5f1b0e6b8a31278051c9b1e",
+      "trained_protocol": "protocol_b (group-disjoint)",
+      "seed": 42,
+      "temperature": 1.0,
+      "optimal_threshold": 0.5,
+      "uncertain_low": 0.4,
+      "uncertain_high": 0.6,
+      "test_metrics": {
+        "n_samples": 598,
+        "positive_class": "1 (Mismatched / Falsified)",
+        "threshold": 0.5,
+        "accuracy": 0.5,
+        "macro_f1": 0.499,
+        "pos_precision": 0.5,
+        "pos_recall": 0.4548,
+        "pos_f1": 0.4764,
+        "neg_precision": 0.5,
+        "neg_recall": 0.5452,
+        "neg_f1": 0.5216,
+        "roc_auc": 0.5,
+        "pr_auc": 0.5,
+        "brier_score": 0.2501,
+        "ece": 0.0062,
+        "confidence_ece": 0.0062,
+        "nll": 0.6933,
+        "confusion_matrix": {
+          "labels": [
+            "Matched (0)",
+            "Mismatched (1)"
+          ],
+          "matrix": [
+            [
+              163,
+              136
+            ],
+            [
+              163,
+              136
+            ]
+          ],
+          "tn": 163,
+          "fp": 136,
+          "fn": 163,
+          "tp": 136
+        },
+        "class_support": {
+          "matched_0": 299,
+          "mismatched_1": 299
+        },
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.0062,
+            "bin_empirical_pos_rate": [
+              null,
+              null,
+              null,
+              null,
+              0.5,
+              0.5,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_mean_prob": [
+              null,
+              null,
+              null,
+              null,
+              0.4944,
+              0.5068,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              326,
+              272,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.0062,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5062,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              598,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "inference_ms_per_sample": 0.0187
+      }
+    },
+    "image_only": {
+      "model_id": "image_only",
+      "checkpoint_path": "saved_models\\production_bundle\\image_only.pt",
+      "checkpoint_sha256": "0d9965c10eff9b04a52b3057f7e7e76e8641168786e6dad1d296dee2fd670b60",
+      "trained_protocol": "protocol_b (group-disjoint)",
+      "seed": 42,
+      "temperature": 12.5703,
+      "optimal_threshold": 0.5,
+      "uncertain_low": 0.4,
+      "uncertain_high": 0.6,
+      "test_metrics": {
+        "n_samples": 598,
+        "positive_class": "1 (Mismatched / Falsified)",
+        "threshold": 0.5,
+        "accuracy": 0.4381,
+        "macro_f1": 0.3735,
+        "pos_precision": 0.3271,
+        "pos_recall": 0.1171,
+        "pos_f1": 0.1724,
+        "neg_precision": 0.4623,
+        "neg_recall": 0.7592,
+        "neg_f1": 0.5747,
+        "roc_auc": 0.4148,
+        "pr_auc": 0.449,
+        "brier_score": 0.2528,
+        "ece": 0.0747,
+        "confidence_ece": 0.0747,
+        "nll": 0.6988,
+        "confusion_matrix": {
+          "labels": [
+            "Matched (0)",
+            "Mismatched (1)"
+          ],
+          "matrix": [
+            [
+              227,
+              72
+            ],
+            [
+              264,
+              35
+            ]
+          ],
+          "tn": 227,
+          "fp": 72,
+          "fn": 264,
+          "tp": 35
+        },
+        "class_support": {
+          "matched_0": 299,
+          "mismatched_1": 299
+        },
+        "reliability": {
+          "n_bins": 10,
+          "binning": "uniform_[0,1]",
+          "bin_edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "positive_class": {
+            "ece": 0.0747,
+            "bin_empirical_pos_rate": [
+              null,
+              null,
+              null,
+              null,
+              0.5377,
+              0.3271,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_mean_prob": [
+              null,
+              null,
+              null,
+              null,
+              0.4861,
+              0.5077,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              491,
+              107,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "top_confidence": {
+            "ece": 0.0747,
+            "bin_accuracy": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.4381,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_confidence": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.5128,
+              null,
+              null,
+              null,
+              null
+            ],
+            "bin_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              598,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "inference_ms_per_sample": 0.0173
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "health": {
+    "status": "healthy",
+    "ready": true,
+    "bundle_version": "3.0.0",
+    "clip_model_name": "openai/clip-vit-base-patch32",
+    "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "primary_model_id": "clip_fusion_mlp",
+    "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+    "trained_protocol": "protocol_b (group-disjoint)",
+    "calibration_temperature": 1.7194,
+    "decision_threshold": 0.365,
+    "uncertain_band": [
+      0.265,
+      0.465
+    ],
+    "auxiliary_controls_ready": {
+      "text_only": true,
+      "image_only": true
+    },
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "presets": [
+    {
+      "id": "preset_politics_match",
+      "title": "Matched: International Diplomatic Press Conference",
+      "caption": "Diplomatic Leaders Sign Historic International Peace Accord at Geneva Summit",
+      "image_file": "politics_conference.jpg",
+      "category": "Matched Pair (TC-01)",
+      "image_url": "/presets/image/politics_conference.jpg"
+    },
+    {
+      "id": "preset_flood_mismatch",
+      "title": "Mismatched: Flood Claim Paired with Press Conference Photo",
+      "caption": "Severe flash floods in Miami submerge major highways and downtown districts",
+      "image_file": "politics_conference.jpg",
+      "category": "Cross-Topic Mismatch",
+      "image_url": "/presets/image/politics_conference.jpg"
+    },
+    {
+      "id": "preset_earthquake_match",
+      "title": "Matched: Coastal Earthquake Structural Damage",
+      "caption": "Massive Magnitude 7.2 Earthquake Strikes Coastal Province Causing Widespread Structural Damage",
+      "image_file": "disaster_earthquake.jpg",
+      "category": "Matched Pair",
+      "image_url": "/presets/image/disaster_earthquake.jpg"
+    },
+    {
+      "id": "preset_tech_match",
+      "title": "Matched: Semiconductor Cleanroom Wafer Inspection",
+      "caption": "Semiconductor Foundry Begins Commercial Production of Sub-2nm Silicon Microchips",
+      "image_file": "tech_processor.jpg",
+      "category": "Matched Pair",
+      "image_url": "/presets/image/tech_processor.jpg"
+    },
+    {
+      "id": "preset_sports_mismatch",
+      "title": "Mismatched: Earthquake Headline on Basketball Championship Photo",
+      "caption": "Massive Magnitude 7.2 Earthquake Strikes Coastal Province Causing Widespread Structural Damage",
+      "image_file": "sports_championship.jpg",
+      "category": "Cross-Topic Mismatch",
+      "image_url": "/presets/image/sports_championship.jpg"
+    }
+  ],
+  "results": {
+    "preset_politics_match": {
+      "status": "success",
+      "abstained": false,
+      "missing_modalities": [],
+      "mode": "multimodal_pair_consistency",
+      "label_id": 1,
+      "label_name": "Uncertain",
+      "verdict": "Uncertain / needs verification",
+      "status_color": "amber",
+      "is_uncertain": true,
+      "calibrated_mismatch_probability": 0.4101,
+      "uncalibrated_mismatch_probability": 0.3487,
+      "match_likelihood_pct": 59.0,
+      "raw_logit": -0.6249,
+      "cosine_similarity": 0.2584,
+      "cosine_threshold_tau": 0.2778,
+      "temperature": 1.7194,
+      "decision_threshold": 0.365,
+      "uncertain_band": [
+        0.265,
+        0.465
+      ],
+      "image_topic": "Politics / Government",
+      "headline_topic": "Politics / Government",
+      "topic_agreement": 0.9965,
+      "model_id": "clip_fusion_mlp",
+      "model_version": "3.0.0",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "latency_ms": 282.54,
+      "interpretation_notice": "Pair-consistency output reflects learned cross-modal alignment relative to the evaluation benchmark. It is not independent documentary proof of factual truth, event authenticity, or intent to deceive."
+    },
+    "preset_flood_mismatch": {
+      "status": "success",
+      "abstained": false,
+      "missing_modalities": [],
+      "mode": "multimodal_pair_consistency",
+      "label_id": 1,
+      "label_name": "Mismatched",
+      "verdict": "Pair appears mismatched",
+      "status_color": "red",
+      "is_uncertain": false,
+      "calibrated_mismatch_probability": 0.9306,
+      "uncalibrated_mismatch_probability": 0.9886,
+      "match_likelihood_pct": 6.9,
+      "raw_logit": 4.4629,
+      "cosine_similarity": 0.1364,
+      "cosine_threshold_tau": 0.2778,
+      "temperature": 1.7194,
+      "decision_threshold": 0.365,
+      "uncertain_band": [
+        0.265,
+        0.465
+      ],
+      "image_topic": "Politics / Government",
+      "headline_topic": "Disaster / Emergency",
+      "topic_agreement": 0.991,
+      "model_id": "clip_fusion_mlp",
+      "model_version": "3.0.0",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "latency_ms": 52.61,
+      "interpretation_notice": "Pair-consistency output reflects learned cross-modal alignment relative to the evaluation benchmark. It is not independent documentary proof of factual truth, event authenticity, or intent to deceive."
+    },
+    "preset_earthquake_match": {
+      "status": "success",
+      "abstained": false,
+      "missing_modalities": [],
+      "mode": "multimodal_pair_consistency",
+      "label_id": 1,
+      "label_name": "Mismatched",
+      "verdict": "Pair appears mismatched",
+      "status_color": "red",
+      "is_uncertain": false,
+      "calibrated_mismatch_probability": 0.735,
+      "uncalibrated_mismatch_probability": 0.8525,
+      "match_likelihood_pct": 26.5,
+      "raw_logit": 1.7542,
+      "cosine_similarity": 0.2795,
+      "cosine_threshold_tau": 0.2778,
+      "temperature": 1.7194,
+      "decision_threshold": 0.365,
+      "uncertain_band": [
+        0.265,
+        0.465
+      ],
+      "image_topic": "Disaster / Emergency",
+      "headline_topic": "Disaster / Emergency",
+      "topic_agreement": 0.995,
+      "model_id": "clip_fusion_mlp",
+      "model_version": "3.0.0",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "latency_ms": 65.02,
+      "interpretation_notice": "Pair-consistency output reflects learned cross-modal alignment relative to the evaluation benchmark. It is not independent documentary proof of factual truth, event authenticity, or intent to deceive."
+    },
+    "preset_tech_match": {
+      "status": "success",
+      "abstained": false,
+      "missing_modalities": [],
+      "mode": "multimodal_pair_consistency",
+      "label_id": 0,
+      "label_name": "Matched",
+      "verdict": "Pair appears matched",
+      "status_color": "green",
+      "is_uncertain": false,
+      "calibrated_mismatch_probability": 0.1619,
+      "uncalibrated_mismatch_probability": 0.0559,
+      "match_likelihood_pct": 83.8,
+      "raw_logit": -2.8264,
+      "cosine_similarity": 0.323,
+      "cosine_threshold_tau": 0.2778,
+      "temperature": 1.7194,
+      "decision_threshold": 0.365,
+      "uncertain_band": [
+        0.265,
+        0.465
+      ],
+      "image_topic": "Technology / Science",
+      "headline_topic": "Technology / Science",
+      "topic_agreement": 0.9954,
+      "model_id": "clip_fusion_mlp",
+      "model_version": "3.0.0",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "latency_ms": 62.32,
+      "interpretation_notice": "Pair-consistency output reflects learned cross-modal alignment relative to the evaluation benchmark. It is not independent documentary proof of factual truth, event authenticity, or intent to deceive."
+    },
+    "preset_sports_mismatch": {
+      "status": "success",
+      "abstained": false,
+      "missing_modalities": [],
+      "mode": "multimodal_pair_consistency",
+      "label_id": 1,
+      "label_name": "Mismatched",
+      "verdict": "Pair appears mismatched",
+      "status_color": "red",
+      "is_uncertain": false,
+      "calibrated_mismatch_probability": 0.9247,
+      "uncalibrated_mismatch_probability": 0.9868,
+      "match_likelihood_pct": 7.5,
+      "raw_logit": 4.311,
+      "cosine_similarity": 0.1509,
+      "cosine_threshold_tau": 0.2778,
+      "temperature": 1.7194,
+      "decision_threshold": 0.365,
+      "uncertain_band": [
+        0.265,
+        0.465
+      ],
+      "image_topic": "Sports / Athletics",
+      "headline_topic": "Disaster / Emergency",
+      "topic_agreement": 0.9869,
+      "model_id": "clip_fusion_mlp",
+      "model_version": "3.0.0",
+      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
+      "latency_ms": 64.65,
+      "interpretation_notice": "Pair-consistency output reflects learned cross-modal alignment relative to the evaluation benchmark. It is not independent documentary proof of factual truth, event authenticity, or intent to deceive."
+    }
+  }
+}

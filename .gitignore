@@ -1,0 +1,57 @@
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Caching & intermediate features
+.cache/
+data/clip_cache/
+
+# Logs & temp checkpoints
+logs/*
+!logs/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+*.log
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# Build outputs and local deployment state
+node_modules/
+dist/
+*.tsbuildinfo
+.vercel/
+data/cache/
+data/real_images/
+data/processed/
+data/raw/
+data/images/img_*.png
+saved_models/experiments/
+saved_models/best_model.pth
+results/full_experiment_results.json

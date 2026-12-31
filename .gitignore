@@ -55,3 +55,4 @@ data/images/img_*.png
 saved_models/experiments/
 saved_models/best_model.pth
 results/full_experiment_results.json
+frontend/dist-local/

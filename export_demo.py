@@ -9,7 +9,7 @@ def export():
     with TestClient(app) as client:
         health = client.get("/health").raise_for_status().json()
         presets = client.get("/presets").raise_for_status().json()["presets"]
-        if not health["ready"] or len(presets) != 5:
+        if not health["ready"] or len(presets) != 6:
             raise RuntimeError("Incomplete production bundle or preset images")
         results = {}
         for item in presets:

@@ -275,11 +275,11 @@ export default function App() {
           <div className="grid-2">
             <div className="card">
               <h2>1. {demo ? "Choose a recorded example" : "Submit Caption & Visual Evidence"}</h2>
-              {demo && <p>These five results were computed with the trained model. Custom uploads and live analysis require a connected inference API.</p>}
+              {demo && <p>These results were computed with the trained model. Custom uploads and live analysis require a connected inference API.</p>}
               <fieldset disabled={busy} style={{border: 0, padding: 0, margin: 0, minWidth: 0}}>
               {presets.length > 0 && (
                 <>
-                  <span className="label">Demo Presets (Real &amp; Benchmark Imagery)</span>
+                  <span className="label">Try a caption and image</span>
                   <div className="preset-chips">
                     {presets.map((p) => (
                       <button key={p.id} className="chip" onClick={() => applyPreset(p)}>
@@ -290,6 +290,9 @@ export default function App() {
                 </>
               )}
 
+              <p style={{fontSize: '0.86rem', color: 'var(--text-muted)'}}>
+                This score measures how well the caption fits the image. A photo alone cannot confirm a location, date or earthquake magnitude.
+              </p>
               <label className="label" htmlFor="caption-input">
                 News Caption / Claim Text
               </label>
@@ -436,7 +439,7 @@ export default function App() {
                     <div>
                       <div style={{ fontSize: '1.05rem', fontWeight: 700 }}>{prediction.verdict}</div>
                       <div style={{ fontSize: '0.82rem', marginTop: 2 }}>
-                        Status: <span className="mono">{prediction.status}</span> · Model:{' '}
+                        Version: <span className="mono">{prediction.model_version}</span> · Model:{' '}
                         <span className="mono">{prediction.model_id}</span> · Latency:{' '}
                         <span className="mono">{prediction.latency_ms} ms</span>
                       </div>
@@ -525,6 +528,14 @@ export default function App() {
 
       {activeTab === 'experiments' && (
         <div>
+          {health?.bundle_version === '3.1.0' && (
+            <div className="card" style={{marginBottom: 20}}>
+              <h2>Current model · v3.1.0</h2>
+              <p>Training grew from 2,802 to 11,298 pairs. On the same 598 held-out pairs, binary accuracy rose from 80.77% to 85.45% and macro F1 from 0.8055 to 0.8544.</p>
+              <p>The interface marked 87 pairs uncertain. It flagged 19 of 299 matching pairs as mismatched and 221 of 299 mismatches correctly.</p>
+              <strong>The tables and figures below describe the original 4,000-pair benchmark.</strong>
+            </div>
+          )}
           {!experiments ? (
             <div className="card">
               <p>Experiment results summary not loaded. Run training &amp; evaluation first.</p>

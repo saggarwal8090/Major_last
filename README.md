@@ -4,13 +4,33 @@ A reproducible, leakage-audited multimodal consistency system built according to
 
 ---
 
+## Local model update (3.1.0)
+
+Run Start-Local.cmd to load the new bundle. Restart any existing process to reload its in-memory checkpoint.
+The expanded fusion head uses 2,802 original training pairs plus 4,248 additional VisualNews pairs
+and 4,248 constructed mismatches. The final 248 images were selected using emergency and disaster keywords.
+The two auxiliary controls remain unchanged. The upstream retrieval test corpus was repurposed for this local
+experiment. Scores are specific to our split and do not represent official VisualNews benchmark results.
+
+The original 600 validation and 598 test pairs remain fixed. Selection and temperature fitting use validation only.
+See results/expanded_comparison.json for forced binary results and results/display_comparison.json for actual
+three-way outcomes. The tables below are the original experiments. Preset names describe inputs, and a
+photo cannot verify specific details like magnitude and location.
+
+To reproduce on this machine with the existing VisualNews Arrow cache, original pair manifest and CLIP
+embeddings, run expand_news.py, expand_response.py and train_expanded.py in order in the project venv.
+The training script stages a candidate in saved_models/experiments/expanded. Keep the original production
+bundle under saved_models/experiments/original_v3 before replacing the primary .pt and bundle_manifest.json.
+Run check_verdicts.py and export_demo.py, then rebuild the frontend. Running src.train separately regenerates
+the original experiment and can overwrite the production bundle.
+
 ## Deploy
 
 Import this repository into Vercel with the repository root as the project directory.
 Use Other for the framework and leave the command and output overrides unset.
 The root vercel.json builds the Vite frontend using the npm lockfile.
 
-With no environment variables, the production build shows five recorded predictions,
+With no environment variables, the production build shows six recorded predictions,
 the benchmark tables and evaluation plots. It does not accept arbitrary uploads.
 Regenerate the examples after changing the bundle with `python export_demo.py` from the root.
 

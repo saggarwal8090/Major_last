@@ -1,0 +1,106 @@
+{
+  "original_train": 2802,
+  "extra_matched": 4248,
+  "extra_decoys": 4248,
+  "total_train": 11298,
+  "validation": 600,
+  "epoch": 5,
+  "calibration": {
+    "temperature": 1.4551,
+    "val_nll_before": 0.3938,
+    "val_nll_after": 0.3747
+  },
+  "threshold": {
+    "optimal_threshold": 0.4,
+    "val_score": 0.8111,
+    "selection_metric": "macro_f1",
+    "uncertain_low": 0.3,
+    "uncertain_high": 0.5
+  },
+  "baseline": {
+    "n_samples": 598,
+    "positive_class": "1 (Mismatched / Falsified)",
+    "threshold": 0.365,
+    "accuracy": 0.8077,
+    "macro_f1": 0.8055,
+    "pos_precision": 0.8898,
+    "pos_recall": 0.7023,
+    "pos_f1": 0.785,
+    "neg_precision": 0.7541,
+    "neg_recall": 0.913,
+    "neg_f1": 0.826,
+    "roc_auc": 0.9098,
+    "pr_auc": 0.9163,
+    "brier_score": 0.1384,
+    "ece": 0.086,
+    "confidence_ece": 0.076,
+    "nll": 0.4269,
+    "confusion_matrix": {
+      "labels": [
+        "Matched (0)",
+        "Mismatched (1)"
+      ],
+      "matrix": [
+        [
+          273,
+          26
+        ],
+        [
+          89,
+          210
+        ]
+      ],
+      "tn": 273,
+      "fp": 26,
+      "fn": 89,
+      "tp": 210
+    },
+    "class_support": {
+      "matched_0": 299,
+      "mismatched_1": 299
+    }
+  },
+  "expanded": {
+    "n_samples": 598,
+    "positive_class": "1 (Mismatched / Falsified)",
+    "threshold": 0.4,
+    "accuracy": 0.8545,
+    "macro_f1": 0.8544,
+    "pos_precision": 0.8732,
+    "pos_recall": 0.8294,
+    "pos_f1": 0.8508,
+    "neg_precision": 0.8376,
+    "neg_recall": 0.8796,
+    "neg_f1": 0.8581,
+    "roc_auc": 0.9343,
+    "pr_auc": 0.9388,
+    "brier_score": 0.1114,
+    "ece": 0.0665,
+    "confidence_ece": 0.0255,
+    "nll": 0.3469,
+    "confusion_matrix": {
+      "labels": [
+        "Matched (0)",
+        "Mismatched (1)"
+      ],
+      "matrix": [
+        [
+          263,
+          36
+        ],
+        [
+          51,
+          248
+        ]
+      ],
+      "tn": 263,
+      "fp": 36,
+      "fn": 51,
+      "tp": 248
+    },
+    "class_support": {
+      "matched_0": 299,
+      "mismatched_1": 299
+    }
+  }
+}

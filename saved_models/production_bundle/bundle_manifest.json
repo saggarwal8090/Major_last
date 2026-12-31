@@ -1,5 +1,5 @@
 {
-  "bundle_version": "3.0.0",
+  "bundle_version": "3.1.0",
   "clip_model_name": "openai/clip-vit-base-patch32",
   "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
   "cosine_threshold_tau": 0.2778,
@@ -7,31 +7,31 @@
     "clip_fusion_mlp": {
       "model_id": "clip_fusion_mlp",
       "checkpoint_path": "saved_models\\production_bundle\\clip_fusion_mlp.pt",
-      "checkpoint_sha256": "299eeec7b92ee573777a2968734bfbdb8c734fce2c15a55b7a3449daf90abc29",
-      "trained_protocol": "protocol_b (group-disjoint)",
+      "checkpoint_sha256": "d1d2960b65b7104e2c8aa6a3d04dfb71589d7cf65a4f273f72920c8e0b270f96",
+      "trained_protocol": "Protocol B + VisualNews training extension",
       "seed": 42,
-      "temperature": 1.7194,
-      "optimal_threshold": 0.365,
-      "uncertain_low": 0.265,
-      "uncertain_high": 0.465,
+      "temperature": 1.4551,
+      "optimal_threshold": 0.4,
+      "uncertain_low": 0.3,
+      "uncertain_high": 0.5,
       "test_metrics": {
         "n_samples": 598,
         "positive_class": "1 (Mismatched / Falsified)",
-        "threshold": 0.365,
-        "accuracy": 0.8077,
-        "macro_f1": 0.8055,
-        "pos_precision": 0.8898,
-        "pos_recall": 0.7023,
-        "pos_f1": 0.785,
-        "neg_precision": 0.7541,
-        "neg_recall": 0.913,
-        "neg_f1": 0.826,
-        "roc_auc": 0.9098,
-        "pr_auc": 0.9163,
-        "brier_score": 0.1384,
-        "ece": 0.086,
-        "confidence_ece": 0.076,
-        "nll": 0.4269,
+        "threshold": 0.4,
+        "accuracy": 0.8545,
+        "macro_f1": 0.8544,
+        "pos_precision": 0.8732,
+        "pos_recall": 0.8294,
+        "pos_f1": 0.8508,
+        "neg_precision": 0.8376,
+        "neg_recall": 0.8796,
+        "neg_f1": 0.8581,
+        "roc_auc": 0.9343,
+        "pr_auc": 0.9388,
+        "brier_score": 0.1114,
+        "ece": 0.0665,
+        "confidence_ece": 0.0255,
+        "nll": 0.3469,
         "confusion_matrix": {
           "labels": [
             "Matched (0)",
@@ -39,120 +39,27 @@
           ],
           "matrix": [
             [
-              273,
-              26
+              263,
+              36
             ],
             [
-              89,
-              210
+              51,
+              248
             ]
           ],
-          "tn": 273,
-          "fp": 26,
-          "fn": 89,
-          "tp": 210
+          "tn": 263,
+          "fp": 36,
+          "fn": 51,
+          "tp": 248
         },
         "class_support": {
           "matched_0": 299,
           "mismatched_1": 299
-        },
-        "reliability": {
-          "n_bins": 10,
-          "binning": "uniform_[0,1]",
-          "bin_edges": [
-            0.0,
-            0.1,
-            0.2,
-            0.3,
-            0.4,
-            0.5,
-            0.6,
-            0.7,
-            0.8,
-            0.9,
-            1.0
-          ],
-          "positive_class": {
-            "ece": 0.086,
-            "bin_empirical_pos_rate": [
-              0.0,
-              0.1308,
-              0.4545,
-              0.6207,
-              0.5294,
-              0.7143,
-              0.7059,
-              0.8,
-              0.9688,
-              0.9776
-            ],
-            "bin_mean_prob": [
-              0.0926,
-              0.1604,
-              0.2363,
-              0.341,
-              0.44,
-              0.5564,
-              0.6483,
-              0.7672,
-              0.8634,
-              0.9348
-            ],
-            "bin_counts": [
-              4,
-              237,
-              99,
-              29,
-              17,
-              14,
-              17,
-              15,
-              32,
-              134
-            ]
-          },
-          "top_confidence": {
-            "ece": 0.076,
-            "bin_accuracy": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              0.5806,
-              0.5,
-              0.5789,
-              0.881,
-              0.9783
-            ],
-            "bin_confidence": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              0.5584,
-              0.6551,
-              0.7642,
-              0.8424,
-              0.934
-            ],
-            "bin_counts": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              31,
-              46,
-              114,
-              269,
-              138
-            ]
-          }
-        },
-        "inference_ms_per_sample": 0.0331
-      }
+        }
+      },
+      "training_pairs": 11298,
+      "val_score": 0.8111,
+      "selection_metric": "macro_f1"
     },
     "text_only": {
       "model_id": "text_only",

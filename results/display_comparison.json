@@ -1,0 +1,26 @@
+{
+  "original": {
+    "matched": {
+      "green": 258,
+      "red": 18,
+      "uncertain": 23
+    },
+    "mismatched": {
+      "green": 65,
+      "red": 197,
+      "uncertain": 37
+    }
+  },
+  "expanded": {
+    "matched": {
+      "green": 240,
+      "red": 19,
+      "uncertain": 40
+    },
+    "mismatched": {
+      "green": 31,
+      "red": 221,
+      "uncertain": 47
+    }
+  }
+}

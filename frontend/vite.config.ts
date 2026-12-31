@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ mode }) => {
   const url = loadEnv(mode, process.cwd()).VITE_API_BASE_URL?.trim()
-  if (mode === 'production' && url) {
+  if (mode === 'production' && url && url !== '/api') {
     const endpoint = new URL(url)
     if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash)
       throw new Error('Use an HTTPS API base URL without credentials, query or fragment')
